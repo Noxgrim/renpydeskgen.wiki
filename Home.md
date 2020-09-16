@@ -166,7 +166,7 @@ Options:
 
  Storage settings:
   Set where and which files are created. If the set location is not accessible
-  by the user noxgrim, this script will ask for the appropriate credentials.
+  by the user, this script will ask for the appropriate credentials.
   In that case the script may also be executed as super user.
   --icon-dir=ICON_DIR
         The directory that should be used to store the icon(s) when installing.
