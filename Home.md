@@ -1,5 +1,5 @@
 ```
-renpy_desktop_generator.sh Help:
+renpy_desktop_generator.sh v2.1 Help:
 A script to generate a desktop file for a given Ren'Py game according to the
 freedesktop.org specification 1.1. The user may choose whether they want to
 install the generated desktop file or place it in the current directory.
@@ -158,6 +158,41 @@ Options:
         of trying to extract the configured name from the game files or using
         NAME if no name was found. This may be interesting if the game name
         contains unusual characters, is not descriptive or no name was found.
+ -k WORD [WORD...], --[add-]keywords=[WORD[;WORD...]]
+        Add given keywords to the `Keywords` field in the desktop file.
+        This can be useful to add more search terms by which the game can be
+        found in a launcher. By default, keywords will include the terms
+        ‘entertainment’, ‘games’, ‘vn’, ‘renpy’ and NAME (unaffected by the
+        configured name or ‘--display-name’). This option can be used multiple
+        times, adding to already set keywords. Unusual characters like form
+        feeds might irritate launchers.
+        There are two syntaxes for passing keywords:
+        Joint list (when using the `-[-]OPTION=ARGS` syntax):
+          All keywords and the option name are written as one command line
+          argument. Different keywords are separated by ‘;’s unless they are
+          escaped with ‘\’. If a literal ‘\’ is meant, it must also be
+          escaped with a ‘\’.
+          E.g.: `-k='one;two;th\;e;fou\\;five'`
+        Separate arguments (when using the `-[-]OPTION [ARG...]` syntax):
+          Each given argument represents a keyword. The first argument must be
+          present and can start with a ‘-’. Subsequent arguments are parsed
+          until an argument starts with ‘-’ (which will then be interpreted as
+          the next option).
+          To supply multiple keywords starting with ‘-’ this option can be
+          specified multiple times. To end option parsing altogether ‘--’ can
+          be used.
+          No characters have to be escaped.
+          E.g.: `-k one two th;e 'fou\' five --next-option`
+ -K WORD [WORD...], --set-keywords=[WORD[;WORD...]]
+        Same as ‘--[add-]keywords’ but set the keywords to the given list
+        instead of adding them. This can be useful to avoid the default
+        keywords. An empty list will clear the keyword list. The NAME keyword
+        will be added regardless unless ‘--no-name-keyword’ is given.
+        Further keywords can be added with ‘--[add-]keywords’.
+ --name-keyword
+        Use NAME as an additional keyword. [default]
+ --no-name-keyword
+        Do not use NAME as a keyword.
  -p PREFIX, --vendor-prefix=PREFIX
         Set the vendor prefix. This is useful to prevent name conflicts and is
         used for the desktop file and installed icons. PREFIX defaults to
