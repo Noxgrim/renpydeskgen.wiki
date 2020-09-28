@@ -1,5 +1,5 @@
 ```
-renpy_desktop_generator.sh v2.1 Help:
+renpy_desktop_generator.sh v2.1.1 Help:
 A script to generate a desktop file for a given Ren'Py game according to the
 freedesktop.org specification 1.1. The user may choose whether they want to
 install the generated desktop file or place it in the current directory.
@@ -172,7 +172,7 @@ Options:
           argument. Different keywords are separated by ‘;’s unless they are
           escaped with ‘\’. If a literal ‘\’ is meant, it must also be
           escaped with a ‘\’.
-          E.g.: `-k='one;two;th\;e;fou\\;five'`
+          E.g.: `-k='-one;-2;\;0\;;one;two;thr\;e;4;fi\\/e'`
         Separate arguments (when using the `-[-]OPTION [ARG...]` syntax):
           Each given argument represents a keyword. The first argument must be
           present and can start with a ‘-’. Subsequent arguments are parsed
@@ -182,7 +182,7 @@ Options:
           specified multiple times. To end option parsing altogether ‘--’ can
           be used.
           No characters have to be escaped.
-          E.g.: `-k one two th;e 'fou\' five --next-option`
+          E.g.: `-k -one -k -2 ';0;' one two 'thr;e' 4 'fi\/e' --next-option`
  -K WORD [WORD...], --set-keywords=[WORD[;WORD...]]
         Same as ‘--[add-]keywords’ but set the keywords to the given list
         instead of adding them. This can be useful to avoid the default
