@@ -1,8 +1,16 @@
 ```
-renpy_desktop_generator.sh v2.1.1 Help:
+rlittleenpy_desktop_generator.sh v2.1.3 Help:
 A script to generate a desktop file for a given Ren'Py game according to the
 freedesktop.org specification 1.1. The user may choose whether they want to
 install the generated desktop file or place it in the current directory.
+
+Syntax:
+  This documentation uses the following syntax convention:
+    [STRING]  Everything inside brackets is optional and can be left out for
+              the pattern to match. This also applies to substrings.
+    STRING... Everything in the command line argument STRING can be repeated an
+              arbitrary amount of times - including not at all. Must be a
+              separate command line argument for every repitition.
 
 Usage:
  renpy_desktop_generator.sh [OPTION...] [FILE...]
