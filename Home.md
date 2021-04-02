@@ -1,5 +1,5 @@
 ```
-renpy_desktop_generator.sh v2.2 Help:
+renpy_desktop_generator.sh v2.2.2 Help:
 A script to generate a desktop file for a given Ren'Py game according to the
 freedesktop.org specification 1.1. The user may choose whether they want to
 install the generated desktop file or place it in the current directory.
@@ -232,14 +232,22 @@ Options:
         size 48×48. Create this icon if it is not already present and install
         it. What is actually done with the icon once it is created is affected
         by the setting of ‘--icon-size-not-existing-handling’. {default}
-        (Mnemonic: {f}ourty-eight)
+        (Mnemonic: <f>ourty-eight)
   -F, --no-create-default-icon-size
-        Do not create a 48×48 icon. (Mnemonic: {F}ourty-eight)
+        Do not create a 48×48 icon. (Mnemonic: <F>ourty-eight)
   -P PROGRAM, --icon-handling-program PROGRAM
         Set the preferred program for handling the icons, i.e. converting,
         extracting and installing icons.
         PROGRAM can be one of the values ‘magick’ or ‘ffmpeg’. This defaults
         to ‘magick’ or ‘ffmpeg’ if they are installed and the value is empty.
+  -t FILE, --theme-attribute-file=FILE
+        The theme configuration file to work with and potentially update. If
+        the user does not have the permissions to edit the file, they must
+        provide the appropriate credentials.
+        If this is not set, the first file in the order dictated by the
+        specification will be used to search for the ‘hicolor’ configuration.
+        In the case that no file is found or the file is invalid
+        ‘--icon-size-not-existing-handling’ will default to ‘only-create’.
   -H METHOD, --icon-size-not-existing-handling=METHOD
         Set how to act if it is detected that an icon may not be recognised
         because it has dimensions that are not registered in the ‘hicolor’
@@ -274,17 +282,11 @@ Options:
             This method has the same requirements as ‘create-new-scaled’.
         O, only-create
             Only create the appropriate directories without registering them in
-            the theme. This may result in the icon not being found.
+            the theme. This is a lot faster because the theme attribute file
+            does not have to be parsed but may result in the icon not being
+            found.
             This is the fallback behaviour if the other METHODs fail.
         {default: ‘closest-convert’}
-  -t FILE, --theme-attribute-file=FILE
-        The theme configuration file to work with and potentially update. If
-        the user does not have the permissions to edit the file, they must
-        provide the appropriate credentials.
-        If this is not set, the first file in the order dictated by the
-        specification will be used to search for the ‘hicolor’ configuration.
-        In the case that no file is found or the file is invalid
-        ‘--icon-size-not-existing-handling’ will default to ‘only-create’.
   -r METHOD, --icon-resize-method=METHOD
         Sets the method which is used by ‘--create-default-icon-size’ and
         ‘--icon-size-not-existing-handling=closest-convert’ to resize the
@@ -293,16 +295,16 @@ Options:
         ‘--icon-handling-program’) Depending on the program used the results
         may be slightly different.
         METHOD can be one of the following values:
-        resize | lanczos
+        l[anczos] | resize
             Resize the icon using Lanczos interpolation.
-        scale | area | box
+        a[verage] | scale | area | box
             Resize the icon by averaging or replacing the pixels when shrinking
             or enlarging the image respectively.
-        sample | nearest-neighbo[u]r | nn | point
+        n[earest-neighbo[u]r] | sample | nn | point
             Resize the icon by skipping over or finding the nearest neighbour
             of pixels when shrinking or enlarging the image respectively.
-        custom:METHOD
-            Set a custom resize filter/flag. METHOD is not checked by the
+        c[ustom]:FUNCTION
+            Set a custom resize filter/flag. FUNCTION is not checked by the
             script so misbehaviour by ImageMagick and FFmpeg may be possible.
             Possible values can be found here:
             * https://imagemagick.org/script/command-line-options.php#filter
