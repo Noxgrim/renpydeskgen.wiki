@@ -1,5 +1,5 @@
 ```
-renpy_desktop_generator.sh v2.2.2 Help:
+renpy_desktop_generator.sh v2.2.3 Help:
 A script to generate a desktop file for a given Ren'Py game according to the
 freedesktop.org specification 1.1. The user may choose whether they want to
 install the generated desktop file or place it in the current directory.
@@ -10,7 +10,7 @@ Syntax:
               the pattern to match. This also applies to substrings.
     STRING... Everything in the command line argument STRING can be repeated an
               arbitrary amount of times - including not at all. Must be a
-              separate command line argument for every repitition.
+              separate command line argument for every repetition.
     STRING 1 | ... | STRING N
               At this position one of STRING 1 to STRING N is possible and
               expected.
